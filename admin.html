@@ -20,6 +20,17 @@ button.s{background:#eee;color:#222}button.x{background:#fff;color:#b71c1c;borde
 .bar{display:flex;gap:8px;flex-wrap:wrap}
 .gbox{background:#fafafa;border:1px dashed #d6d6dc;border-radius:12px;padding:10px;margin:8px 0}.ch{margin:5px 0 5px 0;padding-inline-start:18px}.bar input,.bar select{min-width:90px}.inl{display:inline-flex;align-items:center;gap:4px;margin:0 6px;font-size:13px;color:#222;white-space:nowrap}button.sm{padding:5px 10px;font-size:13px;margin-top:4px}.itbox{border:1px solid #e5e5ea;border-radius:12px;padding:10px;margin-bottom:12px}details summary{cursor:pointer;font-weight:700;margin:6px 0}.gh{font-size:12px;color:#888;margin-top:8px}.refs{margin:6px 0}.note{font-size:13px;color:#555;line-height:1.8}
 @media(max-width:700px){.row{grid-template-columns:1fr 1fr}}
+
+/* Number fields: no up/down spinner arrows, the value is typed directly */
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
 </style>
 </head>
 <body><div class="w">
