@@ -27,11 +27,23 @@
     return list[0];
   }
   function load() {
-    fetch("restaurants/index.json?v=" + Date.now()).then(function (r) { return r.json(); }).then(function (list) {
-      slug = getSlug(list);
+    /* the restaurant is usually named in the URL (?r=slug), so skip the index round trip when it is */
+    var q = new URLSearchParams(location.search).get("r") || location.hash.replace("#", "");
+    var pick = (q && /^[\w-]+$/.test(q))
+      ? Promise.resolve(q)
+      : fetch("restaurants/index.json?v=" + Date.now()).then(function (r) { return r.json(); }).then(getSlug);
+    pick.then(function (s) {
+      slug = s;
       return fetch("restaurants/" + slug + "/config.json?v=" + Date.now());
     }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (c) {
       C = c;
+      /* start the cover image while the menu is still being built, instead of after it */
+      try {
+        if (C.cover && /\.(jpe?g|png|webp)$/i.test(C.cover)) {
+          var pl = document.createElement("link"); pl.rel = "preload"; pl.as = "image"; pl.href = C.cover;
+          document.head.appendChild(pl);
+        }
+      } catch (e) {}
       try { var o = JSON.parse(sessionStorage.getItem("talabak:preview") || "null"); if (o && new URLSearchParams(location.search).get("preview")) C = o; } catch (e) {}
       try { cart = JSON.parse(localStorage.getItem(key()) || "[]"); } catch (e) { cart = []; }
       init();
